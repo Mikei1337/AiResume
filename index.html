@@ -1,661 +1,644 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Калькулятор Windows</title>
-    <style>
-        /* Сброс стилей */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Евгений Бойко | Резюме</title>
+  <!-- Современный минималистичный дизайн: светлый фон, чёткая типографика, аккуратные отступы -->
+  <style>
+    /* ----- Глобальные переменные и сброс ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f0f0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0f172a;
+      --accent-soft: #3b82f6;
+      --border-light: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+      --radius-md: 1rem;
+      --radius-sm: 0.75rem;
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      --transition: 0.2s ease;
+    }
 
-        /* Контейнер калькулятора в стиле Windows */
-        .calculator {
-            background: #f3f3f3;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            width: 380px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
 
-        /* Заголовок окна (имитация) */
-        .calc-title {
-            font-size: 13px;
-            color: #333;
-            font-weight: 600;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #ddd;
-            margin-bottom: 4px;
-            letter-spacing: 0.3px;
-        }
+    /* Основной контейнер, ограничиваем ширину для читаемости */
+    .resume-container {
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
 
-        /* Блок ввода чисел */
-        .input-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: white;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-            padding: 10px;
-        }
+    /* ----- Карточки (секции) ----- */
+    .card {
+      background: var(--bg-primary);
+      border-radius: var(--radius-md);
+      padding: 1.8rem 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
 
-        .input-field {
-            flex: 1;
-            padding: 8px 12px;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-            font-size: 16px;
-            font-family: 'Consolas', 'Courier New', monospace;
-            text-align: right;
-            background: white;
-            color: #333;
-            outline: none;
-            transition: border-color 0.15s;
-            /* Запрещаем ввод с клавиатуры */
-            pointer-events: none;
-            caret-color: transparent;
-            user-select: none;
-        }
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
 
-        .input-field:focus {
-            border-color: #0078d4;
-            box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
-        }
+    /* ----- Типографика ----- */
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
 
-        .input-field.error {
-            border-color: #e81123;
-            animation: shake 0.3s ease-in-out;
-        }
+    h2 {
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.6rem;
+    }
 
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
-        }
+    h3 {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+    }
 
-        /* Операторы */
-        .operators {
-            display: flex;
-            gap: 6px;
-            justify-content: center;
-            padding: 4px 0;
-        }
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
 
-        .op-btn {
-            width: 50px;
-            height: 50px;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-            background: #e1e1e1;
-            color: #333;
-            font-size: 20px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.1s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Segoe UI', sans-serif;
-        }
+    .badge {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      padding: 0.2rem 0.8rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-block;
+      border: 1px solid var(--border-light);
+    }
 
-        .op-btn:hover {
-            background: #d4d4d4;
-            border-color: #bbb;
-        }
+    /* ----- Кнопки ----- */
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
 
-        .op-btn:active {
-            background: #c8c8c8;
-            border-color: #999;
-            transform: scale(0.97);
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 2.5rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      white-space: nowrap;
+    }
 
-        .op-btn.active {
-            background: #0078d4;
-            color: white;
-            border-color: #005a9e;
-            box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.3);
-        }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
 
-        /* Поле результата */
-        .result-field {
-            background: #fff;
-            border: 1px solid #0078d4;
-            border-radius: 3px;
-            padding: 12px;
-            font-size: 20px;
-            font-family: 'Consolas', 'Courier New', monospace;
-            text-align: right;
-            color: #0078d4;
-            font-weight: 600;
-            min-height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            word-break: break-all;
-        }
+    .btn-primary:hover {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
 
-        /* Цифровая клавиатура */
-        .numpad {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 5px;
-            margin-top: 4px;
-        }
+    .btn-outline:hover {
+      background: var(--bg-secondary);
+      border-color: #cbd5e1;
+    }
 
-        .num-btn {
-            height: 52px;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-            background: #f9f9f9;
-            color: #333;
-            font-size: 18px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.1s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Segoe UI', sans-serif;
-            user-select: none;
-        }
+    /* ----- Сетка опыта и образования (Flexbox/Grid) ----- */
+    .timeline-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px dashed var(--border-light);
+    }
 
-        .num-btn:hover {
-            background: #e1e1e1;
-            border-color: #bbb;
-        }
+    .timeline-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
 
-        .num-btn:active {
-            background: #d0d0d0;
-            transform: scale(0.95);
-        }
+    .timeline-period {
+      min-width: 140px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+    }
 
-        /* Кнопка смены знака */
-        .sign-btn {
-            background: #e8e8e8;
-            font-weight: 700;
-        }
+    .timeline-content {
+      flex: 1;
+    }
 
-        /* Кнопка очистки */
-        .clear-btn {
-            background: #e81123;
-            color: white;
-            border-color: #d40000;
-            font-weight: 600;
-            grid-column: span 2;
-        }
+    .timeline-title {
+      font-weight: 650;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+    }
 
-        .clear-btn:hover {
-            background: #d40000;
-        }
+    .timeline-sub {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-top: 0.15rem;
+    }
 
-        /* Кнопка Backspace */
-        .backspace-btn {
-            background: #e8e8e8;
-            font-weight: 600;
-            grid-column: span 2;
-        }
+    /* ----- Навыки ----- */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.5rem;
+    }
 
-        /* Сообщение об ошибке */
-        .error-message {
-            color: #e81123;
-            font-size: 13px;
-            font-weight: 500;
-            text-align: center;
-            min-height: 20px;
-            padding: 4px;
-            background: #fff0f0;
-            border-radius: 3px;
-            border: 1px solid #ffd0d0;
-            display: none;
-        }
+    .skill-tag {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      padding: 0.45rem 1.1rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: all 0.15s;
+    }
 
-        .error-message.show {
-            display: block;
-        }
+    .skill-tag:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
 
-        /* Активное поле ввода */
-        .input-field.active-input {
-            border-color: #0078d4;
-            box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.15);
-            background: #f5f9ff;
-        }
+    /* ----- Форма обратной связи ----- */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 0.8rem;
+    }
 
-        /* Адаптивность */
-        @media (max-width: 420px) {
-            .calculator {
-                width: 100%;
-                padding: 12px;
-            }
-            
-            .op-btn {
-                width: 45px;
-                height: 45px;
-                font-size: 18px;
-            }
-            
-            .num-btn {
-                height: 45px;
-                font-size: 16px;
-            }
-        }
-    </style>
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .form-field {
+      flex: 1 1 250px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    input, textarea {
+      font-family: inherit;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      background: var(--bg-primary);
+      transition: border 0.15s, box-shadow 0.15s;
+      outline: none;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+    }
+
+    .error-message {
+      font-size: 0.8rem;
+      color: #dc2626;
+      margin-top: 0.2rem;
+      display: none;
+    }
+
+    .form-success {
+      color: #0f766e;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+
+    /* ----- Анимации появления при скролле ----- */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1), transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ----- Адаптивность (мобильные, планшеты) ----- */
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem;
+      }
+      .card {
+        padding: 1.5rem 1.2rem;
+      }
+      .timeline-item {
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      .button-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn {
+        width: 100%;
+      }
+      .form-row {
+        flex-direction: column;
+      }
+    }
+
+    /* Контакты в шапке */
+    .contact-short {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0.25rem 0 0.5rem;
+    }
+  </style>
 </head>
 <body>
-    <div class="calculator">
-        <!-- Заголовок в стиле Windows -->
-        <div class="calc-title">📊 Калькулятор Windows</div>
-
-        <!-- Сообщение об ошибке -->
-        <div class="error-message" id="errorMessage"></div>
-
-        <!-- Поле ввода первого числа -->
-        <div class="input-group">
-            <label style="font-weight: 600; color: #555; min-width: 50px;">Число 1:</label>
-            <input 
-                type="text" 
-                class="input-field active-input" 
-                id="input1" 
-                placeholder="0" 
-                readonly
-                data-active="true"
-            >
+  <div class="resume-container">
+    
+    <!-- Краткая информация / Hero -->
+    <section class="card fade-section" id="hero">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+        <div>
+          <h1>Евгений Бойко</h1>
+          <div class="subtitle">Студент АДБ-23-06 · МГТУ «СТАНКИН»</div>
+          <p style="color: var(--text-secondary); max-width: 550px; margin: 0.5rem 0 0.2rem;">
+            Целеустремлённый студент, совмещаю учёбу с практической деятельностью в промышленной автоматизации и электротехнике.
+            Интересуюсь станками с ЧПУ, промышленной электроникой и современными методами цифровизации производства.
+            Быстро обучаюсь, ответственно подхожу к задачам и ищу возможности для профессионального роста.
+          </p>
+          <div class="contact-short">
+            <span>📧 zhenja.gaming@gmail.com</span>
+            <span>📍 Москва, Россия</span>
+          </div>
+          <div class="button-group">
+            <!-- Кнопка "Скачать резюме" (заглушка для PDF) -->
+            <a href="#" class="btn btn-outline" id="downloadResumeBtn" title="Скачать резюме (псевдо-ссылка)">
+              ⬇️ Скачать резюме
+            </a>
+            <!-- Кнопка, плавно скроллящая к форме -->
+            <button class="btn btn-primary" id="scrollToContactBtn">📬 Связаться со мной</button>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Кнопки операций -->
-        <div class="operators">
-            <button class="op-btn active" id="btnAdd" data-op="+">+</button>
-            <button class="op-btn" id="btnSub" data-op="-">−</button>
-            <button class="op-btn" id="btnMul" data-op="*">×</button>
-            <button class="op-btn" id="btnDiv" data-op="/">÷</button>
+    <!-- Опыт работы -->
+    <section class="card fade-section" id="experience">
+      <h2>💼 Опыт работы</h2>
+      <div class="timeline-item">
+        <div class="timeline-period">📅 20.07.2024 – 30.08.2025</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Приёмная комиссия МГТУ «СТАНКИН»</div>
+          <div class="timeline-sub">Сотрудник приёмного зала</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem;">
+            Консультирование абитуриентов, обработка документов, работа в СЭД, поддержание порядка в цифровой базе поступающих.
+          </div>
         </div>
-
-        <!-- Поле ввода второго числа -->
-        <div class="input-group">
-            <label style="font-weight: 600; color: #555; min-width: 50px;">Число 2:</label>
-            <input 
-                type="text" 
-                class="input-field" 
-                id="input2" 
-                placeholder="0" 
-                readonly
-                data-active="false"
-            >
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">📅 20.09.2025 – 12.10.2025</div>
+        <div class="timeline-content">
+          <div class="timeline-title">CNCexpert</div>
+          <div class="timeline-sub">Инженер-электротехник</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem;">
+            Диагностика электрооборудования станков с ЧПУ, чтение электрических схем, пусконаладочные работы под руководством старшего инженера.
+          </div>
         </div>
-
-        <!-- Поле результата -->
-        <div class="result-field" id="resultField">
-            Результат
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">📅 26.06.2027 – 29.07.2027</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Vira RealTime</div>
+          <div class="timeline-sub">Практикант (инженерное направление)</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem;">
+            Участие в проектах по автоматизации технологических процессов, тестирование SCADA-интерфейсов, сбор данных с датчиков.
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Цифровая клавиатура -->
-        <div class="numpad">
-            <button class="num-btn" data-num="7">7</button>
-            <button class="num-btn" data-num="8">8</button>
-            <button class="num-btn" data-num="9">9</button>
-            <button class="num-btn sign-btn" id="btnSign">±</button>
-            <button class="num-btn clear-btn" id="btnClear">C</button>
-            
-            <button class="num-btn" data-num="4">4</button>
-            <button class="num-btn" data-num="5">5</button>
-            <button class="num-btn" data-num="6">6</button>
-            <button class="num-btn backspace-btn" id="btnBackspace">⌫</button>
-            
-            <button class="num-btn" data-num="1">1</button>
-            <button class="num-btn" data-num="2">2</button>
-            <button class="num-btn" data-num="3">3</button>
-            <button class="num-btn" data-num="0" style="grid-column: span 2;">0</button>
+    <!-- Образование -->
+    <section class="card fade-section" id="education">
+      <h2>🎓 Образование</h2>
+      <div class="timeline-item" style="border-bottom: none; margin-bottom: 0;">
+        <div class="timeline-period">📅 2023 – 2027</div>
+        <div class="timeline-content">
+          <div class="timeline-title">МГТУ «СТАНКИН»</div>
+          <div class="timeline-sub">Автоматизация технологических процессов и производств</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem;">
+            Бакалавриат. Профиль: цифровые системы управления, промышленные контроллеры, проектирование АСУ ТП.
+          </div>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <script>
-        (function() {
-            // Получаем элементы DOM
-            const input1 = document.getElementById('input1');
-            const input2 = document.getElementById('input2');
-            const resultField = document.getElementById('resultField');
-            const errorMessage = document.getElementById('errorMessage');
-            const numButtons = document.querySelectorAll('.num-btn[data-num]');
-            const btnSign = document.getElementById('btnSign');
-            const btnClear = document.getElementById('btnClear');
-            const btnBackspace = document.getElementById('btnBackspace');
-            const opButtons = document.querySelectorAll('.op-btn');
-            
-            // Активное поле ввода
-            let activeInput = input1;
-            
-            // Выбранная операция
-            let currentOperation = '+';
-            
-            // Диапазон допустимых значений
-            const MIN_VALUE = -1000000000;
-            const MAX_VALUE = 10000000000;
-            
-            // Функция показа ошибки
-            function showError(message) {
-                errorMessage.textContent = message;
-                errorMessage.classList.add('show');
-                
-                // Подсветка активного поля красным
-                activeInput.classList.add('error');
-                
-                // Скрываем ошибку через 3 секунды
-                setTimeout(() => {
-                    errorMessage.classList.remove('show');
-                    activeInput.classList.remove('error');
-                }, 3000);
-            }
-            
-            // Функция скрытия ошибки
-            function hideError() {
-                errorMessage.classList.remove('show');
-                input1.classList.remove('error');
-                input2.classList.remove('error');
-            }
-            
-            // Проверка диапазона числа
-            function isInRange(value) {
-                const num = parseFloat(value);
-                return !isNaN(num) && num >= MIN_VALUE && num <= MAX_VALUE;
-            }
-            
-            // Обновление значения активного поля
-            function updateActiveInput(value) {
-                if (value === '' || value === '-') {
-                    activeInput.value = value;
-                    hideError();
-                    return;
-                }
-                
-                const num = parseFloat(value);
-                
-                // Проверяем диапазон
-                if (!isInRange(value)) {
-                    showError(`⚠️ Ошибка: число должно быть от ${MIN_VALUE.toLocaleString()} до ${MAX_VALUE.toLocaleString()}`);
-                    // Не обновляем значение
-                    return false;
-                }
-                
-                activeInput.value = value;
-                hideError();
-                return true;
-            }
-            
-            // Добавление цифры к активному полю
-            function appendDigit(digit) {
-                let currentValue = activeInput.value;
-                
-                // Если текущее значение "0" или пустое, заменяем
-                if (currentValue === '0' || currentValue === '') {
-                    activeInput.value = digit;
-                    hideError();
-                    return;
-                }
-                
-                // Проверяем, не превысит ли новое значение лимит
-                const newValue = currentValue + digit;
-                const num = parseFloat(newValue);
-                
-                if (!isNaN(num) && (num < MIN_VALUE || num > MAX_VALUE)) {
-                    showError(`⚠️ Ошибка: число должно быть от ${MIN_VALUE.toLocaleString()} до ${MAX_VALUE.toLocaleString()}`);
-                    return;
-                }
-                
-                activeInput.value = newValue;
-                hideError();
-            }
-            
-            // Смена знака числа
-            function toggleSign() {
-                let currentValue = activeInput.value;
-                
-                if (currentValue === '' || currentValue === '0') {
-                    return;
-                }
-                
-                if (currentValue.startsWith('-')) {
-                    activeInput.value = currentValue.substring(1);
-                } else {
-                    const newValue = '-' + currentValue;
-                    const num = parseFloat(newValue);
-                    
-                    if (num < MIN_VALUE) {
-                        showError(`⚠️ Ошибка: минимальное значение ${MIN_VALUE.toLocaleString()}`);
-                        return;
-                    }
-                    
-                    activeInput.value = newValue;
-                }
-                
-                hideError();
-            }
-            
-            // Удаление последнего символа
-            function backspace() {
-                let currentValue = activeInput.value;
-                
-                if (currentValue.length <= 1) {
-                    activeInput.value = '0';
-                } else {
-                    activeInput.value = currentValue.slice(0, -1);
-                }
-                
-                hideError();
-            }
-            
-            // Очистка всех полей
-            function clearAll() {
-                input1.value = '0';
-                input2.value = '0';
-                resultField.textContent = 'Результат';
-                hideError();
-                setActiveInput(input1);
-                setActiveOperation('+');
-            }
-            
-            // Установка активного поля ввода
-            function setActiveInput(input) {
-                activeInput = input;
-                
-                // Обновляем визуальное выделение
-                input1.classList.remove('active-input');
-                input2.classList.remove('active-input');
-                
-                input.classList.add('active-input');
-                input.dataset.active = 'true';
-                
-                // Обновляем второе поле
-                if (input === input1) {
-                    input2.dataset.active = 'false';
-                } else {
-                    input1.dataset.active = 'false';
-                }
-            }
-            
-            // Установка активной операции
-            function setActiveOperation(op) {
-                currentOperation = op;
-                
-                // Обновляем визуальное выделение кнопок
-                opButtons.forEach(btn => {
-                    btn.classList.remove('active');
-                    if (btn.dataset.op === op) {
-                        btn.classList.add('active');
-                    }
-                });
-            }
-            
-            // Выполнение вычисления
-            function calculate() {
-                const value1 = parseFloat(input1.value) || 0;
-                const value2 = parseFloat(input2.value) || 0;
-                let result;
-                
-                // Проверка диапазона входных значений
-                if (!isInRange(value1)) {
-                    showError(`⚠️ Число 1 вне диапазона [${MIN_VALUE.toLocaleString()}, ${MAX_VALUE.toLocaleString()}]`);
-                    return;
-                }
-                
-                if (!isInRange(value2)) {
-                    showError(`⚠️ Число 2 вне диапазона [${MIN_VALUE.toLocaleString()}, ${MAX_VALUE.toLocaleString()}]`);
-                    return;
-                }
-                
-                // Выполнение операции
-                switch(currentOperation) {
-                    case '+':
-                        result = value1 + value2;
-                        break;
-                    case '-':
-                        result = value1 - value2;
-                        break;
-                    case '*':
-                        result = value1 * value2;
-                        break;
-                    case '/':
-                        if (value2 === 0) {
-                            showError('⚠️ Ошибка: деление на ноль!');
-                            resultField.textContent = 'Ошибка';
-                            return;
-                        }
-                        result = value1 / value2;
-                        break;
-                    default:
-                        result = 0;
-                }
-                
-                // Проверка результата на выход за диапазон
-                if (result < MIN_VALUE || result > MAX_VALUE) {
-                    showError(`⚠️ Результат (${result}) вне допустимого диапазона!`);
-                    resultField.textContent = 'Переполнение';
-                    return;
-                }
-                
-                // Форматирование результата
-                if (Number.isInteger(result)) {
-                    resultField.textContent = result.toString();
-                } else {
-                    // Округляем до 6 знаков после запятой
-                    resultField.textContent = parseFloat(result.toFixed(6)).toString();
-                }
-                
-                hideError();
-            }
-            
-            // Обработчики событий для цифровых кнопок
-            numButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const digit = button.dataset.num;
-                    appendDigit(digit);
-                });
-            });
-            
-            // Обработчик кнопки смены знака
-            btnSign.addEventListener('click', toggleSign);
-            
-            // Обработчик кнопки очистки
-            btnClear.addEventListener('click', clearAll);
-            
-            // Обработчик кнопки backspace
-            btnBackspace.addEventListener('click', backspace);
-            
-            // Обработчики для кнопок операций
-            opButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const op = button.dataset.op;
-                    setActiveOperation(op);
-                    calculate(); // Автоматически вычисляем при смене операции
-                });
-            });
-            
-            // Переключение активного поля при клике
-            input1.addEventListener('click', () => {
-                setActiveInput(input1);
-            });
-            
-            input2.addEventListener('click', () => {
-                setActiveInput(input2);
-            });
-            
-            // Поддержка клавиатуры (только цифры и базовые клавиши)
-            document.addEventListener('keydown', (e) => {
-                // Цифры
-                if (e.key >= '0' && e.key <= '9') {
-                    e.preventDefault();
-                    appendDigit(e.key);
-                }
-                // Backspace
-                else if (e.key === 'Backspace') {
-                    e.preventDefault();
-                    backspace();
-                }
-                // Delete (очистка)
-                else if (e.key === 'Delete') {
-                    e.preventDefault();
-                    clearAll();
-                }
-                // Enter (вычисление)
-                else if (e.key === 'Enter') {
-                    e.preventDefault();
-                    calculate();
-                }
-                // Операторы
-                else if (e.key === '+') {
-                    e.preventDefault();
-                    setActiveOperation('+');
-                    calculate();
-                }
-                else if (e.key === '-') {
-                    e.preventDefault();
-                    setActiveOperation('-');
-                    calculate();
-                }
-                else if (e.key === '*') {
-                    e.preventDefault();
-                    setActiveOperation('*');
-                    calculate();
-                }
-                else if (e.key === '/') {
-                    e.preventDefault();
-                    setActiveOperation('/');
-                    calculate();
-                }
-                // Tab для переключения между полями
-                else if (e.key === 'Tab') {
-                    e.preventDefault();
-                    if (activeInput === input1) {
-                        setActiveInput(input2);
-                    } else {
-                        setActiveInput(input1);
-                    }
-                }
-            });
-            
-            // Инициализация
-            clearAll();
-            
-            console.log('✅ Калькулятор Windows готов к работе');
-            console.log('Диапазон чисел:', MIN_VALUE.toLocaleString(), 'до', MAX_VALUE.toLocaleString());
-            console.log('Управление: цифровая клавиатура + клавиши клавиатуры');
-        })();
-    </script>
+    <!-- Навыки -->
+    <section class="card fade-section" id="skills">
+      <h2>⚙️ Навыки</h2>
+      <div class="skills-grid">
+        <span class="skill-tag">Чтение электросхем</span>
+        <span class="skill-tag">ПЛК (базовый уровень)</span>
+        <span class="skill-tag">SCADA-системы</span>
+        <span class="skill-tag">Диагностика ЧПУ</span>
+        <span class="skill-tag">SolidWorks / КОМПАС-3D</span>
+        <span class="skill-tag">Python для автоматизации</span>
+        <span class="skill-tag">C++ (Arduino/STM32)</span>
+        <span class="skill-tag">Работа с измерительным оборудованием</span>
+        <span class="skill-tag">Техническая документация</span>
+        <span class="skill-tag">Командная работа</span>
+        <span class="skill-tag">Английский (Intermediate)</span>
+        <span class="skill-tag">MS Office / LaTeX</span>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1rem;">
+        * Навыки сформированы на основе опыта в приёмной комиссии, инженерной практике и академической подготовке.
+      </p>
+    </section>
+
+    <!-- Контактная форма (сюда ведёт кнопка "Связаться со мной") -->
+    <section class="card fade-section" id="contactFormSection">
+      <h2>📨 Обратная связь</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+        Оставьте сообщение — отвечу в течение суток. Или пишите на <strong>zhenja.gaming@gmail.com</strong>.
+      </p>
+      <!-- Форма обратной связи с базовой валидацией через JS -->
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">Имя *</label>
+            <input type="text" id="name" name="name" placeholder="Ваше имя" autocomplete="given-name" required>
+            <span class="error-message" id="nameError">Введите имя (минимум 2 символа).</span>
+          </div>
+          <div class="form-field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.ru" autocomplete="email" required>
+            <span class="error-message" id="emailError">Укажите корректный email.</span>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="message">Сообщение *</label>
+          <textarea id="message" name="message" rows="4" placeholder="Ваше сообщение..." required></textarea>
+          <span class="error-message" id="messageError">Сообщение не должно быть пустым.</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-primary" id="submitFormBtn">✉️ Отправить сообщение</button>
+          <span id="formFeedback" style="font-size:0.9rem;"></span>
+        </div>
+      </form>
+      <p style="font-size:0.8rem; color: var(--text-muted); margin-top: 1rem;">
+        Евгений Бойко · zhenja.gaming@gmail.com
+      </p>
+    </section>
+  </div>
+
+  <!-- Чистый JavaScript: анимации при скролле, валидация формы, плавный скролл -->
+  <script>
+    (function() {
+      "use strict";
+
+      // ---------- 1. Плавное появление секций при прокрутке (Intersection Observer) ----------
+      const fadeElements = document.querySelectorAll('.fade-section');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // После появления можно перестать наблюдать, чтобы не перезапускать анимацию
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15,   // срабатывает когда 15% элемента видимо
+        rootMargin: '0px 0px -30px 0px'
+      });
+
+      fadeElements.forEach(el => observer.observe(el));
+
+      // ---------- 2. Кнопка "Связаться со мной" – плавный скролл к форме ----------
+      const scrollToContactBtn = document.getElementById('scrollToContactBtn');
+      const contactSection = document.getElementById('contactFormSection');
+
+      if (scrollToContactBtn && contactSection) {
+        scrollToContactBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          contactSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+          // Небольшая задержка для фокуса на первом поле (улучшение UX)
+          setTimeout(() => {
+            const nameInput = document.getElementById('name');
+            if (nameInput) nameInput.focus();
+          }, 600);
+        });
+      }
+
+      // ---------- 3. Кнопка "Скачать резюме" (заглушка PDF) ----------
+      const downloadBtn = document.getElementById('downloadResumeBtn');
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          // Имитация скачивания: выводим сообщение, можно заменить на реальный файл
+          alert('📄 Заглушка: здесь мог бы быть PDF-файл резюме.\nНа GitHub Pages добавьте ссылку на файл.');
+          // Пример реальной ссылки (раскомментируйте и замените href):
+          // window.open('resume.pdf', '_blank');
+        });
+      }
+
+      // ---------- 4. Валидация формы обратной связи ----------
+      const contactForm = document.getElementById('contactForm');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const messageInput = document.getElementById('message');
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const messageError = document.getElementById('messageError');
+      const formFeedback = document.getElementById('formFeedback');
+
+      // Функция скрытия всех ошибок
+      function hideAllErrors() {
+        nameError.style.display = 'none';
+        emailError.style.display = 'none';
+        messageError.style.display = 'none';
+      }
+
+      // Показать конкретную ошибку
+      function showError(element, message) {
+        if (element) {
+          element.textContent = message;
+          element.style.display = 'block';
+        }
+      }
+
+      // Валидация отдельного поля (возвращает true если валидно)
+      function validateName() {
+        const val = nameInput.value.trim();
+        if (val.length < 2) {
+          showError(nameError, 'Имя должно содержать минимум 2 символа.');
+          return false;
+        }
+        nameError.style.display = 'none';
+        return true;
+      }
+
+      function validateEmail() {
+        const val = emailInput.value.trim();
+        // Простая регулярка для email
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(val)) {
+          showError(emailError, 'Введите корректный адрес электронной почты.');
+          return false;
+        }
+        emailError.style.display = 'none';
+        return true;
+      }
+
+      function validateMessage() {
+        const val = messageInput.value.trim();
+        if (val === '') {
+          showError(messageError, 'Сообщение не должно быть пустым.');
+          return false;
+        }
+        messageError.style.display = 'none';
+        return true;
+      }
+
+      // Обработчик отправки формы
+      contactForm.addEventListener('submit', function(event) {
+        event.preventDefault(); // отменяем стандартную отправку
+        hideAllErrors();
+        formFeedback.textContent = ''; // очищаем предыдущий фидбек
+
+        // Проводим полную валидацию
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isMessageValid = validateMessage();
+
+        if (isNameValid && isEmailValid && isMessageValid) {
+          // Все поля валидны – имитируем успешную отправку
+          formFeedback.textContent = '✅ Сообщение отправлено (демо). Спасибо, Евгений скоро свяжется с вами!';
+          formFeedback.style.color = '#0f766e';
+          // Очищаем поля после успешной "отправки"
+          contactForm.reset();
+          // Через 5 секунд убираем сообщение
+          setTimeout(() => {
+            formFeedback.textContent = '';
+          }, 5000);
+        } else {
+          // Подсветим первое поле с ошибкой
+          if (!isNameValid) nameInput.focus();
+          else if (!isEmailValid) emailInput.focus();
+          else if (!isMessageValid) messageInput.focus();
+          
+          formFeedback.textContent = '⚠️ Пожалуйста, исправьте ошибки в форме.';
+          formFeedback.style.color = '#b91c1c';
+        }
+      });
+
+      // Динамическая валидация при вводе (сброс ошибки, когда пользователь начинает исправлять)
+      nameInput.addEventListener('input', function() {
+        if (nameInput.value.trim().length >= 2) {
+          nameError.style.display = 'none';
+        }
+      });
+
+      emailInput.addEventListener('input', function() {
+        const val = emailInput.value.trim();
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          emailError.style.display = 'none';
+        }
+      });
+
+      messageInput.addEventListener('input', function() {
+        if (messageInput.value.trim() !== '') {
+          messageError.style.display = 'none';
+        }
+      });
+
+      // Дополнительно: очистка фидбека при фокусе на любом поле
+      [nameInput, emailInput, messageInput].forEach(input => {
+        input.addEventListener('focus', () => {
+          if (formFeedback.textContent.includes('отправлено') || formFeedback.textContent.includes('исправьте')) {
+            formFeedback.textContent = '';
+          }
+        });
+      });
+
+    })();
+  </script>
 </body>
 </html>
